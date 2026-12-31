@@ -412,6 +412,24 @@
     }
   },
   {
+    "name": "pms-append-file",
+    "description": "Append contents to the end of a file at the specified path. If the file does not end with a newline, one is inserted before the contents. Creates the file if it does not exist.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The filesystem path of the file to append to."
+        },
+        "contents": {
+          "type": "string",
+          "description": "The contents to append to the end of the file."
+        }
+      },
+      "required": ["path", "contents"]
+    }
+  },
+  {
     "name": "pms-file-info",
     "description": "Return basic metadata for a file: total line count and byte size. Use this before pms-read-file to understand the file's scale, and use the line count with pms-read-file partial-read to avoid loading more than necessary.",
     "inputSchema": {
